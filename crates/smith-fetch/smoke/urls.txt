@@ -1,8 +1,9 @@
 # Nightly smoke list for smith-fetch. Public, safe-for-work, non-DRM only.
 # Format: <check> <url>   checks: ytdlp | scrape | manifest | direct
-# Prefix "!" = required (the job fails if it breaks); others are reported only,
-# because big sites often block cloud runners (bot walls, region locks).
-!ytdlp https://www.youtube.com/watch?v=aqz-KE-bpKQ
+# Prefix "!" = required (retried once; the job fails if it still breaks);
+# others are warn-only, because big sites (like YouTube) often block cloud
+# runners with datacenter IP bot walls or region locks.
+ytdlp https://www.youtube.com/watch?v=aqz-KE-bpKQ
 ytdlp https://www.youtube.com/watch?v=jNQXAC9IVRw
 ytdlp https://youtu.be/YE7VzlLtp-4
 ytdlp https://www.dailymotion.com/video/x5kesuj
@@ -20,7 +21,7 @@ ytdlp https://streamable.com/moo
 !manifest https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8
 !manifest https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd
 manifest https://dash.akamaized.net/envivio/EnvivioDash3/manifest.mpd
-direct https://download.blender.org/peach/bigbuckbunny_movies/BigBuckBunny_320x180.mp4
+direct https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4
 !direct https://www.w3schools.com/html/mov_bbb.mp4
 scrape https://www.w3schools.com/html/html5_video.asp
 !scrape https://interactive-examples.mdn.mozilla.net/pages/tabbed/video.html
