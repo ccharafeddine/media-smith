@@ -362,7 +362,7 @@ pub fn estimate_bytes(bits_per_sec: u64, secs: f64) -> Option<u64> {
         clippy::cast_precision_loss
     )]
     (bits_per_sec > 0 && secs.is_finite() && secs > 0.0)
-        .then(|| (bits_per_sec as f64 / 8.0 * secs) as u64)
+        .then_some((bits_per_sec as f64 / 8.0 * secs) as u64)
 }
 
 /// Total size from a `Content-Range: bytes 0-99/12345` header (`*` = unknown).
